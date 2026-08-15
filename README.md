@@ -1,3 +1,5 @@
+
+
 # sat_emb
 This is a repository to create image embeddings from a large [satellite composite](https://data.jrc.ec.europa.eu/dataset/0bd1dfab-e311-4046-8911-c54a8750df79) with a large pretrained transformer-based model ([Satlas](https://github.com/allenai/satlas/blob/main/SatlasPretrain.md)). The embeddings can be
 used for a variety of tasks such as improving existing models for regression or classification (tested on air quality, house price and spatial signature predictions), as well as unsupervised tasks.
@@ -22,14 +24,7 @@ python create_tiles.py --size 9000000 --mask False --h3_shapes_path /data/vector
 Note: The whole England dataset includes 1,382,771 tiles. The whole dataset with clipped tiles is very large ~ about 700GB.
 
 ### 2. Create embeddings
-Create embeddings by running the following command. The input folder should contain the tiles created in the previous step. The output file will contain the embeddings in a parquet file. The model weights path should point to the model weights file.
+Create embeddings by running the following command. The input folder should contain the tiles created in the previous step and its path should end with a trailing slash. The output file will contain the embeddings in a parquet file. The model weights path should point to the model weights file.
 ```
 python create_embeddings_fpn_pool.py --input_folder /data/raster/england/unmasked/ --output_file /data/raster/england/unmasked/embeddings_england_pool_nomask.parquet --model_weights_path /data/model/satlas-model-v1-lowres.pth
 ```
-
-
-
-
-
-
- 
